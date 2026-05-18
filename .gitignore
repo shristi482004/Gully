@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Env files — NEVER commit these
+.env
+
+**/.env
+
+# Build output
+dist/
+**/dist/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Vite
+**/.vite/
