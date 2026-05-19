@@ -137,4 +137,3 @@ https://gully-backend-415569814474.asia-south1.run.app
 ---
 
 
-[PASTE DEMO VIDEO LINK HERE]
