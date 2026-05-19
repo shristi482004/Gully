@@ -1,6 +1,6 @@
 // lib/api.js — centralized API helpers
 
-const BASE = "/api";
+const BASE = "https://gully-backend-415569814474.asia-south1.run.app/api";
 
 export async function get(path) {
   const res = await fetch(`${BASE}${path}`);

@@ -11,7 +11,7 @@ export function useAsk() {
     setAsking(true);
     setAnswer(null);
     try {
-      const res = await fetch("/api/insights/ask", {
+      const res = await fetch("https://gully-backend-415569814474.asia-south1.run.app/api/insights/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question }),

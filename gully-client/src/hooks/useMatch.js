@@ -15,7 +15,7 @@ export function useMatch() {
 
   const fetchMatch = useCallback(async () => {
     try {
-      const res = await fetch("/api/match/live");
+      const res = await fetch("https://gully-backend-415569814474.asia-south1.run.app/api/match/live");
       const json = await res.json();
       if (json.success) {
         setMatch(json.data.match);

@@ -10,7 +10,7 @@ const REQUIRED = ["GEMINI_API_KEY"];
 const MISSING = REQUIRED.filter((key) => !process.env[key]);
 
 if (MISSING.length > 0) {
-  console.error(`\n❌  Missing required environment variables: ${MISSING.join(", ")}`);
+  console.error(`\n  Missing required environment variables: ${MISSING.join(", ")}`);
   console.error(`    Copy .env.example → .env and fill in your keys.\n`);
   process.exit(1);
 }

@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      '/api': 'http://localhost:8000',
+      '/api': 'https://gully-backend-415569814474.asia-south1.run.app',
     },
   },
 })

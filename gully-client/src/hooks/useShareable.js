@@ -9,7 +9,7 @@ export function useShareable() {
   async function fetchShareable() {
     setLoading(true);
     try {
-      const res = await fetch("/api/insights/shareable");
+      const res = await fetch("https://gully-backend-415569814474.asia-south1.run.app/api/insights/shareable");
       const json = await res.json();
       if (json.success) setShareable(json.data.shareable);
     } catch {
