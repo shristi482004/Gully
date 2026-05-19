@@ -3,8 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 
 const NAV_ITEMS = [
   { label: "Live", path: "/live" },
-  { label: "Analysis", path: "/analysis" },
-  { label: "Moments", path: "/moments" },
+  { label: "Share", path: "/live#share-section" },
+  { label: "Ask Gully", path: "/live#ask-gully-section" },
 ];
 
 export default function Navbar({ transparent = false }) {
@@ -18,9 +18,9 @@ export default function Navbar({ transparent = false }) {
 
       <div className="hidden md:flex items-center gap-10 text-sm tracking-[0.22em] uppercase">
         {NAV_ITEMS.map(item => (
-          <Link
+          <a
             key={item.label}
-            to={item.path}
+            href={item.path}
             className={`pb-1 transition-all duration-200 ${
               location.pathname === item.path
                 ? "text-[#b8f2d0] tab-active"
@@ -28,7 +28,7 @@ export default function Navbar({ transparent = false }) {
             }`}
           >
             {item.label}
-          </Link>
+          </a>
         ))}
       </div>
 

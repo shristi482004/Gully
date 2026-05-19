@@ -7,11 +7,11 @@ import AskFreely from "../components/AskFreely";
 import LanguageCard from "../components/LanguageCard";
 import ConversationCard from "../components/ConversationCard";
 
-const NAV_TABS = ["Live", "Analysis", "Moments", "Settings"];
+
 
 const LiveMatch = () => {
   const { match, insights, momentum, loading, error, usingMockData, refetch } = useMatch();
-  const [activeTab, setActiveTab] = useState("Live");
+  
 
   // ── Loading ──
   if (loading) {
@@ -57,23 +57,63 @@ const LiveMatch = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-6">
 
         {/* NAVBAR */}
-        <div className="flex items-center justify-between mb-10">
-          <Link to="/" className="text-4xl font-extrabold tracking-tight text-[#b8f2d0]">GULLY</Link>
-          <div className="hidden md:flex items-center gap-8 text-sm tracking-[0.2em] uppercase">
-            {NAV_TABS.map(tab => (
-              <button key={tab} onClick={() => setActiveTab(tab)}
-                className={`pb-1 transition ${tab === activeTab ? "text-[#b8f2d0] tab-active" : "text-white/40 hover:text-white"}`}>
-                {tab}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-4 text-[#b8f2d0]">
-            <button onClick={refetch} className="hover:rotate-180 transition-transform duration-500"><RefreshCw size={18} /></button>
-            <Globe size={20} className="hover:opacity-70 transition" />
-            <Settings size={20} className="hover:opacity-70 transition" />
-            <UserCircle2 size={22} className="hover:opacity-70 transition" />
-          </div>
-        </div>
+        {/* NAVBAR */}
+<div className="flex items-center justify-between mb-10">
+  <Link to="/" className="text-4xl font-extrabold tracking-tight text-[#b8f2d0]">
+    GULLY
+  </Link>
+
+ <div className="hidden md:flex items-center gap-8 text-sm tracking-[0.2em] uppercase">
+
+  <button
+    onClick={() =>
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      })
+    }
+    className="pb-1 text-white/40 hover:text-white transition"
+  >
+    Live
+  </button>
+
+  <button
+    onClick={() =>
+      document
+        .getElementById("share-section")
+        ?.scrollIntoView({ behavior: "smooth" })
+    }
+    className="pb-1 text-white/40 hover:text-white transition"
+  >
+    Share
+  </button>
+
+  <button
+    onClick={() =>
+      document
+        .getElementById("ask-gully-section")
+        ?.scrollIntoView({ behavior: "smooth" })
+    }
+    className="pb-1 text-white/40 hover:text-white transition"
+  >
+    Ask Gully
+  </button>
+
+</div>
+
+  <div className="flex items-center gap-4 text-[#b8f2d0]">
+    <button
+      onClick={refetch}
+      className="hover:rotate-180 transition-transform duration-500"
+    >
+      <RefreshCw size={18} />
+    </button>
+
+    <Globe size={20} className="hover:opacity-70 transition" />
+    <Settings size={20} className="hover:opacity-70 transition" />
+    <UserCircle2 size={22} className="hover:opacity-70 transition" />
+  </div>
+</div>
 
         {/* MOCK DATA BANNER */}
         {usingMockData && (
@@ -203,10 +243,13 @@ const LiveMatch = () => {
         {/* BOTTOM ROW: Commentary + Share */}
         <div className="grid md:grid-cols-2 gap-5 mt-5 fade-up-4">
           <LanguageCard />
-          <ConversationCard />
+         <section id="share-section">
+    <ConversationCard />
+  </section>
         </div>
 
         {/* ASK GULLY */}
+        <section id="ask-gully-section">
         <div className="mt-6 fade-up-4">
           <div className="flex items-center gap-2 mb-4">
             <Mic2 size={14} className="text-[#b8f2d0]" />
@@ -214,7 +257,7 @@ const LiveMatch = () => {
           </div>
           <AskFreely />
         </div>
-
+</section>
       </div>
     </div>
   );
