@@ -9,7 +9,7 @@ export function useCommentary() {
   const fetchCommentary = useCallback(async (lang = language) => {
     setLoading(true);
     try {
-      const res = await fetch(`https://gully-backend-415569814474.asia-south1.run.app/api/insights/ask/commentary?language=${lang}`);
+      const res = await fetch(`https://gully-backend-415569814474.asia-south1.run.app/api/insights/commentary?language=${lang}`);
       const json = await res.json();
       if (json.success) {
         setCommentary(json.data.commentary);
